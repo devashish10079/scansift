@@ -1,0 +1,16 @@
+question,page,expected_phrase
+Which way do signals travel on the address bus?,6,unidirectional
+What is the process of bus arbitration?,8,master
+What is a disadvantage of daisy chaining for devices with low priority?,9,starvation
+What does a tri-state buffer do in its high-impedance state?,13,open circuit
+How many bits are in the general register organization control word?,16,14
+What is the control word for R1 receiving R2 plus R3?,17,010 011 001 00010
+What principle does a stack operate on?,18,LIFO
+How many bits does the stack pointer need for a 64-register stack?,18,6-bit
+What is the effective address for the ADD @500 example?,21,800
+What does the autodecrement mode do before reading the operand?,22,decrement
+What does the MEMW memory write signal do?,7,store
+What does logical shift right set the MSB to?,12,0
+What is the chemical symbol for gold?,,
+How do I renew a passport?,,
+How many moons does Mars have?,,

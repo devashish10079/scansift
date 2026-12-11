@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search scanned PDFs locally and trace answers to their source pages.">
+  <title>ScanSift · Document Q&amp;A</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="shell masthead">
+      <a href="/" class="brand"><span class="mark" aria-hidden="true">▤</span> ScanSift</a>
+      <span class="local"><span aria-hidden="true"></span> Local workspace</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Ask your scans.</h1>
+      <p>Open a PDF, ask a question, and trace each answer back to the page it came from.</p>
+    </section>
+    <div class="workspace">
+      <aside class="panel documents" aria-labelledby="document-title">
+        <h2 id="document-title">Document</h2>
+        <div class="upload">
+          <label for="pdf">Open a PDF</label>
+          <input id="pdf" type="file" accept="application/pdf,.pdf">
+          <small>Up to 15 MB and 40 pages</small>
+        </div>
+        <button id="demo" class="secondary" type="button">Open demo handbook</button>
+        <div id="document-summary" hidden>
+          <h3 id="document-name"></h3>
+          <p id="document-stats"></p>
+          <ul id="pages" aria-label="Document pages"></ul>
+        </div>
+      </aside>
+      <section class="panel ask" aria-labelledby="ask-title">
+        <div class="ask-header">
+          <h2 id="ask-title">Ask a question</h2>
+          <label for="mode">Retrieval
+            <select id="mode">
+              <option value="hybrid">Hybrid</option>
+              <option value="keyword">Keyword</option>
+            </select>
+          </label>
+        </div>
+        <form id="question-form">
+          <label class="visually-hidden" for="question">Question</label>
+          <input id="question" placeholder="What would you like to find?" maxlength="500" required disabled>
+          <button id="submit" type="submit" disabled>Find answer <span aria-hidden="true">↗</span></button>
+        </form>
+        <div id="examples" aria-label="Example questions"></div>
+        <p id="status" role="status">Open a PDF or try the demo handbook to get started.</p>
+        <article id="result" hidden aria-labelledby="answer-title">
+          <h3 id="answer-title">Answer excerpt</h3>
+          <p id="answer"></p>
+          <section id="evidence" hidden aria-labelledby="sources-title">
+            <h3 id="sources-title">Source passages</h3>
+            <div id="sources"></div>
+          </section>
+        </article>
+      </section>
+    </div>
+  </main>
+  <dialog id="preview">
+    <div class="dialog-header">
+      <h2 id="preview-title">Page preview</h2>
+      <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+    </div>
+    <p id="preview-error" role="status" hidden>Page preview unavailable. Reopen the document and try again.</p>
+    <img id="page-image" alt="">
+  </dialog>
+</body>
+</html>
