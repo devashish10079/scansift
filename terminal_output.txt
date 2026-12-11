@@ -1,0 +1,45 @@
+STEP 0 | Run info
+Document: COA_Unit1_Handwritten_Notes.pdf
+Input size: 567,405 bytes | Evaluation cases: 15
+Extraction mode: Force OCR on every page
+
+STEP 1 | Load & Extract
+Pages: 26 | OCR: 26 | Embedded text: 0
+Extracted characters: 47,388
+
+STEP 2 | Clean
+Normalized Unicode, repaired line breaks, removed repeated margin lines, and retained page numbers.
+Cleaned characters: 45,675
+
+STEP 3 | Chunk
+Built 420 page-linked passages, up to 85 words with up to 20 words of overlap.
+
+STEP 4 | Embed
+Computed sparse, normalized character-trigram TF–IDF vectors with 2,263 features.
+
+STEP 5 | Vector store
+Indexed 420 vectors in memory with passage text and source page metadata.
+
+STEP 6 | Retrieve
+Q: What is the process of bus arbitration?
+   Hybrid top 3: Page 8, Page 8, Page 8
+Q: What does a tri-state buffer do in its high-impedance state?
+   Hybrid top 3: Page 13, Page 13, Page 13
+Q: What is the chemical symbol for gold?
+   Hybrid top 3: Page 11, Page 10, Page 21
+
+STEP 7 | Answers
+Q: What is the process of bus arbitration?
+A: Bus Arbitration: Bug arbitration ig the process of deciding which master device gets access to the shared bug when two or more master devices (such ag CPU, DMA controller, or [/O processors) request control of the bus gimultaneously. [Page 8]
+Q: What does a tri-state buffer do in its high-impedance state?
+A: Three-State (Tri-State) Buffer: A digital logic buffer that exhibits three distinct output states: (1) Logie O, (2) Logic |, and (3) High-lmpedance State (Z). In the high-impedance state, the output acts ag an open circuit, electrically digconnecting the register from the ghared bus. [Page 13]
+Q: What is the chemical symbol for gold?
+A: I couldn't find enough evidence in this document to answer that.
+
+STEP 8 | Evaluation: Naive RAG vs Hybrid RAG
+Mode                               Hit@3   MRR@3   Match    Abstain   ms/query
+Naive RAG (vector only)             75.0%   0.653    50.0%    100.0%       3.61
+Hybrid RAG (BM25 + vector + RRF)    66.7%   0.625    50.0%    100.0%       3.99
+Match = expected phrase in the answer. Abstain = refusal on out-of-scope questions.
+
+RUN COMPLETE
